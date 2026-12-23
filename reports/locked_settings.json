@@ -1,0 +1,27 @@
+{
+ "equal": {},
+ "minvar_plain": {
+  "days": 500
+ },
+ "minvar_shrunk": {
+  "days": 500
+ },
+ "risk_parity": {
+  "days": 500
+ },
+ "vol_target": {
+  "days": 21,
+  "target": 15
+ },
+ "momentum": {
+  "days": 252,
+  "skip": 0,
+  "hold": 10
+ },
+ "short_plain": {
+  "days": 1000
+ },
+ "short_shrunk": {
+  "days": 1000
+ }
+}

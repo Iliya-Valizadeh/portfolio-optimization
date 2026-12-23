@@ -81,7 +81,11 @@ def table(paths: dict[str, simulate.Path], cost: float) -> Array:
 
 
 def check_method(
-    excess: Array, days: int, histories: int = 400, resamples: int = 400
+    excess: Array,
+    days: int,
+    histories: int = 400,
+    resamples: int = 400,
+    steps: tuple[float, ...] = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
 ) -> dict[str, Any]:
     """How often does the test name a winner when there is none, and how big a gain does it find?
 
@@ -92,7 +96,6 @@ def check_method(
     base = stats.sharpe(excess[:, 0])
     unit = excess.std(axis=0)
     level = excess - excess.mean(axis=0)
-    steps = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
     rng = np.random.default_rng(settings.SEED)
     block = 126
     starts = rng.integers(0, len(level), (histories, -(-days // block), 1))
@@ -110,7 +113,7 @@ def check_method(
             below.append(c.high < 0)
         return np.array(above), np.array(below)
 
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(3) as pool:
         found = list(pool.map(score, steps))
     share = np.array([above.mean(axis=0) for above, _ in found])
     above, below = found[0]
@@ -126,6 +129,8 @@ def check_method(
         "block": block,
         "any_interval_wrong_pct": 100 * any_wrong,
         "any_false_winner_pct": 100 * any_false_winner,
+        "false_winner_pct": dict(zip(rules.CHALLENGERS, 100 * above.mean(axis=0), strict=True)),
+        "false_loser_pct": dict(zip(rules.CHALLENGERS, 100 * below.mean(axis=0), strict=True)),
         "found_pct_by_true_gain": {
             f"{s:.1f}": dict(zip(rules.CHALLENGERS, (100 * share[j]).tolist(), strict=True))
             for j, s in enumerate(steps)
@@ -281,7 +286,17 @@ def step_method(folder: Path) -> None:
     paths = {r: simulate.run(panel, r, locked[r], *settings.PRACTICE) for r in PLAYED}
     years = pd.bdate_range(*settings.TEST)
     days = round(len(years) * settings.DAYS_A_YEAR / 260.9)
-    write(folder / METHOD, check_method(table(paths, settings.MAIN_COST), days))
+    excess = table(paths, settings.MAIN_COST)
+    # The same check on made-up normal days with the same risks. It shows if the code is right.
+    rng = np.random.default_rng(settings.SEED)
+    normal = rng.multivariate_normal(excess.mean(axis=0), np.cov(excess.T), len(excess))
+    with ThreadPoolExecutor(2) as pool:
+        practice_days = pool.submit(check_method, excess, days)
+        normal_days = pool.submit(check_method, normal, days, steps=(0.0, 0.6))
+    simple = normal_days.result()
+    kept = ["any_interval_wrong_pct", "any_false_winner_pct"]
+    result = practice_days.result() | {"on_normal_days": {k: simple[k] for k in kept}}
+    write(folder / METHOD, result)
 
 
 def step_test(folder: Path) -> None:

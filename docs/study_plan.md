@@ -117,3 +117,14 @@ Then that is the headline.
    stopped on it. That day now gets the average of the other 48 industries. It is before the
    practice years, and only the first look-back windows can see it. Any other gap still stops the
    run. <!-- not-a-claim -->
+2. December 23, 2026, after practice and before the test. I checked the method on 400 histories
+   redrawn from the practice years, with no true gap between the rules. It named a false winner
+   in 0.5% of them. But at least one of the five intervals was wrong in 14%, not 5%. Almost all
+   of those were the volatility target "losing" when it had not. That rule earns its keep in rare
+   crises, and a history without one makes it look worse than it is. On made-up normal days the
+   same code was wrong in 6.5%, so I trust the code. I keep the planned method. If the
+   volatility target "loses" in the test, I will print its 12% error rate beside it. <!-- not-a-claim -->
+3. The same check shows how large a true gain must be before the test finds it 80% of the time.
+   It is 0.16 for risk parity, 0.37 for the volatility target and 0.54 for momentum. For minimum
+   variance it is above 0.6. Every gain in practice was smaller than that. So "can't tell" is the
+   likely answer, and I know that before I run it. <!-- not-a-claim -->

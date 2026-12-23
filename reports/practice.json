@@ -1,0 +1,366 @@
+{
+ "years": [
+  "1975-01-01",
+  "2009-12-31"
+ ],
+ "settings_tried": 23,
+ "rules": {
+  "equal": {
+   "tried": [
+    {
+     "setting": {},
+     "sharpe": 0.526352,
+     "volatility_pct": 16.064556,
+     "turnover_pct": 38.73815
+    }
+   ],
+   "best": {
+    "setting": {},
+    "sharpe": 0.526352,
+    "volatility_pct": 16.064556,
+    "turnover_pct": 38.73815
+   }
+  },
+  "minvar_plain": {
+   "tried": [
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.592539,
+     "volatility_pct": 10.934758,
+     "turnover_pct": 225.470831
+    },
+    {
+     "setting": {
+      "days": 500
+     },
+     "sharpe": 0.617966,
+     "volatility_pct": 10.973078,
+     "turnover_pct": 130.243725
+    },
+    {
+     "setting": {
+      "days": 1000
+     },
+     "sharpe": 0.591278,
+     "volatility_pct": 11.194258,
+     "turnover_pct": 79.508582
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 500
+    },
+    "sharpe": 0.617966,
+    "volatility_pct": 10.973078,
+    "turnover_pct": 130.243725
+   }
+  },
+  "minvar_shrunk": {
+   "tried": [
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.605275,
+     "volatility_pct": 10.897968,
+     "turnover_pct": 220.021744
+    },
+    {
+     "setting": {
+      "days": 500
+     },
+     "sharpe": 0.623855,
+     "volatility_pct": 10.96465,
+     "turnover_pct": 129.043558
+    },
+    {
+     "setting": {
+      "days": 1000
+     },
+     "sharpe": 0.600772,
+     "volatility_pct": 11.182974,
+     "turnover_pct": 78.599313
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 500
+    },
+    "sharpe": 0.623855,
+    "volatility_pct": 10.96465,
+    "turnover_pct": 129.043558
+   }
+  },
+  "risk_parity": {
+   "tried": [
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.546505,
+     "volatility_pct": 14.843719,
+     "turnover_pct": 53.61691
+    },
+    {
+     "setting": {
+      "days": 500
+     },
+     "sharpe": 0.548013,
+     "volatility_pct": 14.908115,
+     "turnover_pct": 44.84161
+    },
+    {
+     "setting": {
+      "days": 1000
+     },
+     "sharpe": 0.546929,
+     "volatility_pct": 15.059975,
+     "turnover_pct": 41.05411
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 500
+    },
+    "sharpe": 0.548013,
+    "volatility_pct": 14.908115,
+    "turnover_pct": 44.84161
+   }
+  },
+  "vol_target": {
+   "tried": [
+    {
+     "setting": {
+      "days": 21,
+      "target": 10
+     },
+     "sharpe": 0.551631,
+     "volatility_pct": 10.864717,
+     "turnover_pct": 154.616433
+    },
+    {
+     "setting": {
+      "days": 21,
+      "target": 12
+     },
+     "sharpe": 0.542672,
+     "volatility_pct": 12.061524,
+     "turnover_pct": 127.256761
+    },
+    {
+     "setting": {
+      "days": 21,
+      "target": 15
+     },
+     "sharpe": 0.561166,
+     "volatility_pct": 13.238204,
+     "turnover_pct": 93.818058
+    },
+    {
+     "setting": {
+      "days": 63,
+      "target": 10
+     },
+     "sharpe": 0.521676,
+     "volatility_pct": 10.774539,
+     "turnover_pct": 83.748012
+    },
+    {
+     "setting": {
+      "days": 63,
+      "target": 12
+     },
+     "sharpe": 0.513414,
+     "volatility_pct": 12.162051,
+     "turnover_pct": 73.073087
+    },
+    {
+     "setting": {
+      "days": 63,
+      "target": 15
+     },
+     "sharpe": 0.554538,
+     "volatility_pct": 13.188881,
+     "turnover_pct": 58.550555
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 21,
+     "target": 15
+    },
+    "sharpe": 0.561166,
+    "volatility_pct": 13.238204,
+    "turnover_pct": 93.818058
+   }
+  },
+  "momentum": {
+   "tried": [
+    {
+     "setting": {
+      "days": 126,
+      "skip": 0,
+      "hold": 10
+     },
+     "sharpe": 0.607162,
+     "volatility_pct": 17.557308,
+     "turnover_pct": 759.631033
+    },
+    {
+     "setting": {
+      "days": 126,
+      "skip": 0,
+      "hold": 16
+     },
+     "sharpe": 0.587651,
+     "volatility_pct": 16.628533,
+     "turnover_pct": 614.578561
+    },
+    {
+     "setting": {
+      "days": 126,
+      "skip": 21,
+      "hold": 10
+     },
+     "sharpe": 0.51105,
+     "volatility_pct": 17.966356,
+     "turnover_pct": 764.941161
+    },
+    {
+     "setting": {
+      "days": 126,
+      "skip": 21,
+      "hold": 16
+     },
+     "sharpe": 0.547873,
+     "volatility_pct": 16.805022,
+     "turnover_pct": 617.495742
+    },
+    {
+     "setting": {
+      "days": 252,
+      "skip": 0,
+      "hold": 10
+     },
+     "sharpe": 0.704901,
+     "volatility_pct": 17.823127,
+     "turnover_pct": 512.469637
+    },
+    {
+     "setting": {
+      "days": 252,
+      "skip": 0,
+      "hold": 16
+     },
+     "sharpe": 0.676588,
+     "volatility_pct": 16.704663,
+     "turnover_pct": 429.077919
+    },
+    {
+     "setting": {
+      "days": 252,
+      "skip": 21,
+      "hold": 10
+     },
+     "sharpe": 0.652785,
+     "volatility_pct": 18.181998,
+     "turnover_pct": 527.870542
+    },
+    {
+     "setting": {
+      "days": 252,
+      "skip": 21,
+      "hold": 16
+     },
+     "sharpe": 0.607073,
+     "volatility_pct": 16.950495,
+     "turnover_pct": 436.250257
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 252,
+     "skip": 0,
+     "hold": 10
+    },
+    "sharpe": 0.704901,
+    "volatility_pct": 17.823127,
+    "turnover_pct": 512.469637
+   }
+  },
+  "short_plain": {
+   "tried": [
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.285414,
+     "volatility_pct": 10.086418,
+     "turnover_pct": 1257.665145
+    },
+    {
+     "setting": {
+      "days": 500
+     },
+     "sharpe": 0.384186,
+     "volatility_pct": 9.707319,
+     "turnover_pct": 653.481778
+    },
+    {
+     "setting": {
+      "days": 1000
+     },
+     "sharpe": 0.451658,
+     "volatility_pct": 9.975094,
+     "turnover_pct": 383.770923
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 1000
+    },
+    "sharpe": 0.451658,
+    "volatility_pct": 9.975094,
+    "turnover_pct": 383.770923
+   }
+  },
+  "short_shrunk": {
+   "tried": [
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.343291,
+     "volatility_pct": 9.812065,
+     "turnover_pct": 969.492383
+    },
+    {
+     "setting": {
+      "days": 500
+     },
+     "sharpe": 0.425873,
+     "volatility_pct": 9.645356,
+     "turnover_pct": 570.673679
+    },
+    {
+     "setting": {
+      "days": 1000
+     },
+     "sharpe": 0.459579,
+     "volatility_pct": 9.963485,
+     "turnover_pct": 355.018848
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 1000
+    },
+    "sharpe": 0.459579,
+    "volatility_pct": 9.963485,
+    "turnover_pct": 355.018848
+   }
+  }
+ }
+}
