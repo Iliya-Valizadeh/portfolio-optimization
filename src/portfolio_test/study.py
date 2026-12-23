@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -94,22 +95,27 @@ def check_method(
     steps = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
     rng = np.random.default_rng(settings.SEED)
     block = 126
-    found = np.zeros((len(steps), excess.shape[1] - 1))
-    any_wrong = 0
-    any_false_winner = 0
-    for h in range(histories):
-        starts = rng.integers(0, len(level), -(-days // block))
-        i = ((starts[:, None] + np.arange(block)) % len(level)).ravel()[:days]
-        for j, step in enumerate(steps):
-            target = np.full(excess.shape[1], base + step)
-            target[0] = base
-            x = level[i] + target * unit / np.sqrt(settings.DAYS_A_YEAR)
-            c = stats.compare(x, resamples=resamples, seed=h)
-            found[j] += c.low > 0
-            if step == 0:
-                any_wrong += bool(((c.low > 0) | (c.high < 0)).any())
-                any_false_winner += bool((c.low > 0).any())
-    share = found / histories
+    starts = rng.integers(0, len(level), (histories, -(-days // block), 1))
+
+    def score(step: float) -> tuple[NDArray[np.bool_], NDArray[np.bool_]]:
+        """For one true gain: in which histories is each rule above, and below, the equal split?"""
+        target = np.full(excess.shape[1], base + step)
+        target[0] = base
+        drift = target * unit / np.sqrt(settings.DAYS_A_YEAR)
+        above, below = [], []
+        for h in range(histories):
+            i = ((starts[h] + np.arange(block)) % len(level)).ravel()[:days]
+            c = stats.compare(level[i] + drift, resamples=resamples, seed=h)
+            above.append(c.low > 0)
+            below.append(c.high < 0)
+        return np.array(above), np.array(below)
+
+    with ThreadPoolExecutor(4) as pool:
+        found = list(pool.map(score, steps))
+    share = np.array([above.mean(axis=0) for above, _ in found])
+    above, below = found[0]
+    any_wrong = (above | below).any(axis=1).mean()
+    any_false_winner = above.any(axis=1).mean()
     needed = [
         float(np.interp(0.8, share[:, k], steps)) if share[-1, k] >= 0.8 else None
         for k in range(share.shape[1])
@@ -118,8 +124,8 @@ def check_method(
         "histories": histories,
         "days_each": days,
         "block": block,
-        "any_interval_wrong_pct": 100 * any_wrong / histories,
-        "any_false_winner_pct": 100 * any_false_winner / histories,
+        "any_interval_wrong_pct": 100 * any_wrong,
+        "any_false_winner_pct": 100 * any_false_winner,
         "found_pct_by_true_gain": {
             f"{s:.1f}": dict(zip(rules.CHALLENGERS, (100 * share[j]).tolist(), strict=True))
             for j, s in enumerate(steps)
