@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.parquet binary
+Makefile linguist-detectable=false
+*.xlsx binary
+*.pptx binary
