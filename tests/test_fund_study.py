@@ -96,6 +96,8 @@ def test_the_whole_run(
     assert found["months"] == 23 and set(found["main_test"]) == {"trend"}
     assert set(found["other_rules"]) == set(fund_rules.OTHERS)
     assert sum(found["average_holdings_pct"]["equal"].values()) == pytest.approx(100)
+    held = pd.read_csv(fund_study.REPORTS / fund_study.WEIGHTS, index_col=0)
+    assert held.shape == (23, 16) and (held.sum(axis=1) <= 1 + 1e-6).all()
     with pytest.raises(SystemExit, match="scored once"):
         fund_study.main(["test"])
 

@@ -1,0 +1,39 @@
+{
+ "histories": 400,
+ "days_each": 4261,
+ "block": 126,
+ "any_interval_wrong_pct": 4.25,
+ "any_false_winner_pct": 1.25,
+ "false_winner_pct": {
+  "trend": 1.25
+ },
+ "false_loser_pct": {
+  "trend": 3.0
+ },
+ "found_pct_by_true_gain": {
+  "0.0": {
+   "trend": 1.25
+  },
+  "0.1": {
+   "trend": 5.75
+  },
+  "0.2": {
+   "trend": 11.25
+  },
+  "0.3": {
+   "trend": 21.5
+  },
+  "0.4": {
+   "trend": 34.5
+  },
+  "0.5": {
+   "trend": 48.0
+  },
+  "0.6": {
+   "trend": 67.25
+  }
+ },
+ "gain_found_80_pct_of_the_time": {
+  "trend": null
+ }
+}

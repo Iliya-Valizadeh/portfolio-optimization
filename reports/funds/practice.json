@@ -1,0 +1,473 @@
+{
+ "years": [
+  "1996-01-01",
+  "2009-12-31"
+ ],
+ "settings_tried": 33,
+ "rules": {
+  "mix": {
+   "tried": [
+    {
+     "setting": {},
+     "sharpe": 0.286998,
+     "volatility_pct": 12.234716,
+     "turnover_pct": 21.241361
+    }
+   ],
+   "best": {
+    "setting": {},
+    "sharpe": 0.286998,
+    "volatility_pct": 12.234716,
+    "turnover_pct": 21.241361
+   }
+  },
+  "equal": {
+   "tried": [
+    {
+     "setting": {},
+     "sharpe": 0.450513,
+     "volatility_pct": 14.368342,
+     "turnover_pct": 47.935513
+    }
+   ],
+   "best": {
+    "setting": {},
+    "sharpe": 0.450513,
+    "volatility_pct": 14.368342,
+    "turnover_pct": 47.935513
+   }
+  },
+  "equal_risk": {
+   "tried": [
+    {
+     "setting": {
+      "days": 125
+     },
+     "sharpe": 0.6865,
+     "volatility_pct": 6.977618,
+     "turnover_pct": 69.98235
+    },
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.622976,
+     "volatility_pct": 7.035748,
+     "turnover_pct": 48.195768
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 125
+    },
+    "sharpe": 0.6865,
+    "volatility_pct": 6.977618,
+    "turnover_pct": 69.98235
+   }
+  },
+  "lowest_risk": {
+   "tried": [
+    {
+     "setting": {
+      "days": 125
+     },
+     "sharpe": 0.550502,
+     "volatility_pct": 6.881343,
+     "turnover_pct": 154.733367
+    },
+    {
+     "setting": {
+      "days": 250
+     },
+     "sharpe": 0.555002,
+     "volatility_pct": 6.932301,
+     "turnover_pct": 97.168701
+    }
+   ],
+   "best": {
+    "setting": {
+     "days": 250
+    },
+    "sharpe": 0.555002,
+    "volatility_pct": 6.932301,
+    "turnover_pct": 97.168701
+   }
+  },
+  "trend": {
+   "tried": [
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 6,
+      "patience": 0.75
+     },
+     "sharpe": 0.824411,
+     "volatility_pct": 6.288666,
+     "turnover_pct": 125.572218
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 6,
+      "patience": 2.0
+     },
+     "sharpe": 0.789806,
+     "volatility_pct": 6.306275,
+     "turnover_pct": 106.330189
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 6,
+      "patience": 6.0
+     },
+     "sharpe": 0.735994,
+     "volatility_pct": 6.368061,
+     "turnover_pct": 85.557973
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 8,
+      "patience": 0.75
+     },
+     "sharpe": 0.765344,
+     "volatility_pct": 7.70871,
+     "turnover_pct": 154.230126
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 8,
+      "patience": 2.0
+     },
+     "sharpe": 0.734742,
+     "volatility_pct": 7.717483,
+     "turnover_pct": 129.910808
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 8,
+      "patience": 6.0
+     },
+     "sharpe": 0.685415,
+     "volatility_pct": 7.786163,
+     "turnover_pct": 103.284354
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 10,
+      "patience": 0.75
+     },
+     "sharpe": 0.700087,
+     "volatility_pct": 8.471101,
+     "turnover_pct": 171.647771
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 10,
+      "patience": 2.0
+     },
+     "sharpe": 0.668633,
+     "volatility_pct": 8.46624,
+     "turnover_pct": 144.05209
+    },
+    {
+     "setting": {
+      "signal_days": [
+       252
+      ],
+      "risk_target": 10,
+      "patience": 6.0
+     },
+     "sharpe": 0.62332,
+     "volatility_pct": 8.524542,
+     "turnover_pct": 113.784402
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 0.75
+     },
+     "sharpe": 0.762794,
+     "volatility_pct": 6.141893,
+     "turnover_pct": 219.53206
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 2.0
+     },
+     "sharpe": 0.742651,
+     "volatility_pct": 6.174734,
+     "turnover_pct": 167.168955
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 6.0
+     },
+     "sharpe": 0.719083,
+     "volatility_pct": 6.269153,
+     "turnover_pct": 114.986063
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 0.75
+     },
+     "sharpe": 0.722588,
+     "volatility_pct": 7.546715,
+     "turnover_pct": 255.734981
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 2.0
+     },
+     "sharpe": 0.70986,
+     "volatility_pct": 7.584946,
+     "turnover_pct": 194.47624
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 6.0
+     },
+     "sharpe": 0.693892,
+     "volatility_pct": 7.705782,
+     "turnover_pct": 133.585907
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 0.75
+     },
+     "sharpe": 0.698038,
+     "volatility_pct": 8.123162,
+     "turnover_pct": 272.283698
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 2.0
+     },
+     "sharpe": 0.686743,
+     "volatility_pct": 8.14356,
+     "turnover_pct": 206.575322
+    },
+    {
+     "setting": {
+      "signal_days": [
+       21,
+       63,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 6.0
+     },
+     "sharpe": 0.672367,
+     "volatility_pct": 8.258668,
+     "turnover_pct": 141.720453
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 0.75
+     },
+     "sharpe": 0.797713,
+     "volatility_pct": 6.206854,
+     "turnover_pct": 167.981578
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 2.0
+     },
+     "sharpe": 0.782631,
+     "volatility_pct": 6.233196,
+     "turnover_pct": 134.473112
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 6,
+      "patience": 6.0
+     },
+     "sharpe": 0.756316,
+     "volatility_pct": 6.312325,
+     "turnover_pct": 99.465918
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 0.75
+     },
+     "sharpe": 0.787288,
+     "volatility_pct": 7.604179,
+     "turnover_pct": 197.540302
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 2.0
+     },
+     "sharpe": 0.772034,
+     "volatility_pct": 7.633053,
+     "turnover_pct": 157.708209
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 8,
+      "patience": 6.0
+     },
+     "sharpe": 0.743085,
+     "volatility_pct": 7.733033,
+     "turnover_pct": 115.936153
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 0.75
+     },
+     "sharpe": 0.738876,
+     "volatility_pct": 8.257836,
+     "turnover_pct": 214.488053
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 2.0
+     },
+     "sharpe": 0.724349,
+     "volatility_pct": 8.282822,
+     "turnover_pct": 170.67796
+    },
+    {
+     "setting": {
+      "signal_days": [
+       63,
+       126,
+       252
+      ],
+      "risk_target": 10,
+      "patience": 6.0
+     },
+     "sharpe": 0.699808,
+     "volatility_pct": 8.383945,
+     "turnover_pct": 125.427956
+    }
+   ],
+   "best": {
+    "setting": {
+     "signal_days": [
+      252
+     ],
+     "risk_target": 6,
+     "patience": 0.75
+    },
+    "sharpe": 0.824411,
+    "volatility_pct": 6.288666,
+    "turnover_pct": 125.572218
+   }
+  }
+ }
+}

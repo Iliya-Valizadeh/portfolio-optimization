@@ -21,6 +21,7 @@ Results = dict[str, dict[int, Result]]  # one result for each rule and cost
 
 RAW = Path("data/raw")
 REPORTS = Path("reports/funds")
+WEIGHTS = "test_trend_weights.csv"
 EVERY = [*PLAYED, *fund_rules.SIDE_TESTS]
 HALF = pd.Timestamp("2018-05-31")
 
@@ -227,6 +228,13 @@ def holdings(panel: FundPanel, results: Results) -> dict[str, Any]:
     return out
 
 
+def save_weights(folder: Path, panel: FundPanel, p: Result) -> None:
+    """The weights the trend rule asked for at each trade."""
+    index = pd.Index(p.dates[p.traded > 0].strftime("%Y-%m-%d"), name="traded_at_close_of")
+    table = pd.DataFrame(p.targets, index, columns=panel.names).drop(columns=list(fs.TEST_MIX))
+    table.to_csv(folder / WEIGHTS, float_format="%.6f", lineterminator="\n")
+
+
 def step_practice(folder: Path) -> None:
     scores, locked = practice(fund_data.practice_panel(RAW))
     study.write(folder / study.PRACTICE, scores)
@@ -250,6 +258,7 @@ def step_test(folder: Path) -> None:
     panel = fund_data.test_years_panel(RAW)
     results = run_all(panel, locked, fs.TEST)
     save(folder, results)
+    save_weights(folder, panel, results[MAIN][fs.MAIN_COST])
     about = {
         "settings_commit": commit,
         "prices_sha256": fund_data.sha256(RAW),
