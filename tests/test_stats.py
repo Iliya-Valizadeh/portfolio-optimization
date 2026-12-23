@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from portfolio_test import stats
-from portfolio_test.data import Array
+from portfolio_optimization import stats
+from portfolio_optimization.data import Array
 
 
 def fake(days: int = 1000, k: int = 4, seed: int = 0) -> Array:

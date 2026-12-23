@@ -7,7 +7,7 @@ takes from it. "In full" means every page. Most of them are about
 
 | Paper | How much was read | What the study takes from it |
 |---|---|---|
-| Ledoit and Wolf, [Honey, I Shrunk the Sample Covariance Matrix](http://www.ledoit.net/honey.pdf) (2004) | In full, the authors' 2003 version | The [shrinkage](glossary.md#shrinkage) formula in [covariance.py](../src/portfolio_test/covariance.py) |
+| Ledoit and Wolf, [Honey, I Shrunk the Sample Covariance Matrix](http://www.ledoit.net/honey.pdf) (2004) | In full, the authors' 2003 version | The [shrinkage](glossary.md#shrinkage) formula in [covariance.py](../src/portfolio_optimization/covariance.py) |
 | Ledoit and Wolf, [their paper on testing two Sharpe ratios](http://www.ledoit.net/jef_2008pdf.pdf) (2008) | In full | The main test: a [block bootstrap](glossary.md#block-bootstrap) of the change in [Sharpe ratio](glossary.md#sharpe-ratio), divided by its error in each redraw |
 | Maillard, Roncalli and Teiletche, [On the Properties of Equally-Weighted Risk Contributions Portfolios](http://www.thierry-roncalli.com/download/erc.pdf) (2010) | The main text of the 2009 version, not the appendix | [Risk parity](glossary.md#risk-parity), and a small example that my code has to match |
 | DeMiguel, Garlappi and Uppal, Optimal Versus Naive Diversification (2009) | Part of the authors' 2005 version: introduction, method, data, start of the results, simulations. The final paper only as a summary | The question itself, and the equal split as the one to beat |

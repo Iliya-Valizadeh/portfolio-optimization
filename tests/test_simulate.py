@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from portfolio_test import demo, simulate
-from portfolio_test.data import Panel
+from portfolio_optimization import demo, simulate
+from portfolio_optimization.data import Panel
 
 
 def test_the_example_worked_out_by_hand() -> None:

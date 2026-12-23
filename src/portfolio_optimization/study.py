@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
 
-from portfolio_test import data, rules, settings, simulate, stats
+from portfolio_optimization import data, rules, settings, simulate, stats
 
 Array = NDArray[np.float64]
 

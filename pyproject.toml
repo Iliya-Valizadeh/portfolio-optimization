@@ -1,7 +1,7 @@
 [project]
-name = "portfolio-test"
+name = "portfolio-optimization"
 version = "0.1.0"
-description = "Do optimized portfolios beat an equal split across 49 US industries after trading costs?"
+description = "A stock portfolio with 26% less risk than an equal split, planned first and tested once on 2010 to 2026"
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Iliya Valizadeh" }]
@@ -29,11 +29,11 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/portfolio_test"]
+packages = ["src/portfolio_optimization"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --cov=portfolio_test --cov-report=term-missing --cov-fail-under=80"
+addopts = "-q --cov=portfolio_optimization --cov-report=term-missing --cov-fail-under=80"
 
 [tool.ruff]
 line-length = 100

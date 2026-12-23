@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from portfolio_test import data, settings
+from portfolio_optimization import data, settings
 
 
 def make_files(folder: Path, missing: bool = False) -> None:

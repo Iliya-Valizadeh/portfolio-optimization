@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from portfolio_test import rules, simulate, stats
-from portfolio_test.data import Panel
+from portfolio_optimization import rules, simulate, stats
+from portfolio_optimization.data import Panel
 
 SETTINGS: dict[str, dict[str, int]] = {
     "equal": {},

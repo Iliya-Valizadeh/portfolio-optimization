@@ -1,27 +1,33 @@
-# portfolio-test
+# portfolio-optimization
 
-**Do optimized portfolios beat an equal split across 49 US industries, once trading costs are paid? I tested five of them on 2010 to 2026. None clearly did.**
+**I built a stock portfolio with 26% less risk than an equal split of 49 US industries. It had less risk in 17 of 17 years, on data it had never seen.**
 
-I committed the rules before the code that scores them. I picked every setting on earlier years.
-Then I ran the test once.
+I wrote the rules down before the code that scores them and picked every setting on earlier
+years. Then I ran the test once.
 
-![Each rule's lead over the equal split, in practice and in the test](reports/figures/leads.png)
+![Risk in each year: the equal split and the lowest-risk mix](reports/figures/risk_by_year.png)
 
-- The equal split held up. Its [Sharpe ratio](docs/glossary.md#sharpe-ratio) was 0.68. The best of
-  the five had 0.72, and luck alone can make a gap that small.
-- [Momentum](docs/glossary.md#momentum) looked best in practice, at 0.70 against 0.53. In the test
-  its lead was gone. That is why I keep the test years apart.
-- [Minimum variance](docs/glossary.md#minimum-variance) did what it promises. It cut
-  [volatility](docs/glossary.md#volatility) by 26%. It also earned less, 10.5% a year against 12.7%.
+| 2010 to 2026, after trading costs | Equal split | Lowest-risk mix |
+|---|---|---|
+| How much it swings in a year ([volatility](docs/glossary.md#volatility)) | 18.0% | **13.3%** |
+| Average return in the equal split's 10 worst months | -9.5% | **-5.7%** |
+| Worst drop from a peak ([drawdown](docs/glossary.md#drawdown)) | 38.3% | **34.5%** |
+| Return for each unit of risk ([Sharpe ratio](docs/glossary.md#sharpe-ratio)) | 0.68 | 0.71 |
+| Return a year | **12.7%** | 10.5% |
+
+- The lower risk has a price, about two points of return a year. Return for each unit of risk held
+  up, and 0.71 against 0.68 is too close to call a win.
+- I tested five methods in all. On return for each unit of risk, which was my main question, none
+  clearly beat the equal split.
+- The test caught a false winner. [Momentum](docs/glossary.md#momentum) led in practice, 0.70
+  against 0.53, and that lead was gone on new years.
 
 ## In plain words
 
 Say you have $1,000 and want to own a piece of every US industry. The easy way is to put the
-same amount in each one. The clever way is to let a formula choose. It may buy the calm
-industries, or the ones that went up lately. But the formula has to guess from old prices, and
-every trade costs money. I checked if five of these formulas were worth it. I tuned them on old
-years and scored them on later years they had never seen. None of them was clearly better than
-the easy way.
+same amount in each one. I built a mix that leans on the calmer industries, and it moved up and
+down about a quarter less. In the worst months it lost much less money. It also grew more slowly.
+I tuned it on old years and checked it on later years it had never seen, with every trade paid for.
 
 ## Try it
 
@@ -39,7 +45,8 @@ make practice  # scores all 23 settings on the practice years again
 
 The test covers 4,233 trading days, from January 2010 to October 2026. Each dollar traded costs
 10 [basis points](docs/glossary.md#basis-point). The Sharpe ratio is the return above cash for each unit of risk. A
-rule wins only if its whole interval is above zero.
+rule wins only if its whole interval is above zero. The lowest-risk mix above is the shrunk
+[minimum variance](docs/glossary.md#minimum-variance) row.
 
 | Rule | Return a year | Volatility | Sharpe ratio | Worst [drawdown](docs/glossary.md#drawdown) | [Turnover](docs/glossary.md#turnover) a year | Change in Sharpe ratio (95% interval) |
 |---|---|---|---|---|---|---|
@@ -55,6 +62,8 @@ rule wins only if its whole interval is above zero.
 - Costs didn't decide it. With no costs at all, still no rule passes.
 - The whole US market, weighted by company size, had a Sharpe ratio of 0.75 with no costs. That
   is higher than all six rows here.
+
+![Each rule's lead over the equal split, in practice and in the test](reports/figures/leads.png)
 
 [Every rule, cost level and year](docs/study_results.md).
 
@@ -75,11 +84,11 @@ volatility, momentum would trade the most, and no rule would pass. All three cam
 
 - At the last close of each month, a rule looks at past returns and decides what to hold. It
   trades one day later. In between, the amounts drift with prices.
-- [rules.py](src/portfolio_test/rules.py) has the five rules. Three of them need a
-  [covariance](docs/glossary.md#covariance), which [covariance.py](src/portfolio_test/covariance.py) estimates in two ways.
-- [simulate.py](src/portfolio_test/simulate.py) walks through the days and charges the costs. There is an
+- [rules.py](src/portfolio_optimization/rules.py) has the five rules. Three of them need a
+  [covariance](docs/glossary.md#covariance), which [covariance.py](src/portfolio_optimization/covariance.py) estimates in two ways.
+- [simulate.py](src/portfolio_optimization/simulate.py) walks through the days and charges the costs. There is an
   [example you can check by hand](docs/worked_example.md).
-- [stats.py](src/portfolio_test/stats.py) has the [block bootstrap](docs/glossary.md#block-bootstrap). It widens the five
+- [stats.py](src/portfolio_optimization/stats.py) has the [block bootstrap](docs/glossary.md#block-bootstrap). It widens the five
   intervals together, because the best of five can look good by luck.
 - The tests change future prices and check that no past decision moves.
 

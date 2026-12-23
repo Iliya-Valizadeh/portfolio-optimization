@@ -12,13 +12,13 @@ the test again.
 
 | Claim | Value | Source | Command |
 |---|---|---|---|
-| Industries | 49 | `src/portfolio_test/settings.py` | `make data` |
-| Interval level | 95% | `src/portfolio_test/settings.py` | `make verify` |
+| Industries | 49 | `src/portfolio_optimization/settings.py` | `make data` |
+| Interval level | 95% | `src/portfolio_optimization/settings.py` | `make verify` |
 | Days and months in the test | 4,233 days, 202 months | `reports/test.json` | `make verify` |
 | Main cost in basis points | 10 | `reports/test.json#main_cost_bp` | `make verify` |
-| Other costs in basis points | 0, 10, 25, 50 | `src/portfolio_test/settings.py` | `make verify` |
-| Block lengths in days | 21, 63, 126 | `src/portfolio_test/settings.py` | `make verify` |
-| Highest cost searched for a break-even | 500 | `src/portfolio_test/study.py` | `make verify` |
+| Other costs in basis points | 0, 10, 25, 50 | `src/portfolio_optimization/settings.py` | `make verify` |
+| Block lengths in days | 21, 63, 126 | `src/portfolio_optimization/settings.py` | `make verify` |
+| Highest cost searched for a break-even | 500 | `src/portfolio_optimization/study.py` | `make verify` |
 | Settings tried on the practice years | 23 | `reports/practice.json#settings_tried` | `make practice` |
 | Equal split, practice [Sharpe ratio](docs/glossary.md#sharpe-ratio) | 0.53 | `reports/practice.json#rules.equal.best.sharpe` | `make practice` |
 | [Minimum variance](docs/glossary.md#minimum-variance), plain, practice Sharpe ratio | 0.62 | `reports/practice.json#rules.minvar_plain.best.sharpe` | `make practice` |
@@ -69,7 +69,7 @@ the test again.
 | Momentum: cost where the lead ends | 0.8 | `reports/test.json#rules.momentum.break_even_cost_bp` | `make verify` |
 | Momentum: false winner, false loser in the method check | 0.25%, 0.50% | `reports/method_check.json` | `make method` |
 | Momentum: true gain found 80% of the time | 0.54 | `reports/method_check.json#gain_found_80_pct_of_the_time.momentum` | `make method` |
-| Largest true gain tried in the method check, and the share that counts as found | 0.6, 80% | `src/portfolio_test/study.py` | `make method` |
+| Largest true gain tried in the method check, and the share that counts as found | 0.6, 80% | `src/portfolio_optimization/study.py` | `make method` |
 | Equal split: industries held and biggest holding | 49, 2% | `reports/test.json#holdings.equal` | `make test-years` |
 | Minimum variance, plain: industries held and biggest holding | 10, 31% | `reports/test.json#holdings.minvar_plain` | `make test-years` |
 | Minimum variance, shrunk: industries held and biggest holding | 10, 31% | `reports/test.json#holdings.minvar_shrunk` | `make test-years` |
@@ -105,3 +105,6 @@ the test again.
 | Return in 2026, equal split first | 10.9%, 16.3%, 15.5%, 11.8%, 10.2%, 16.6% | `reports/test.json#yearly_return_by_year_pct.2026` | `make verify` |
 | Worked example | $990, $989.01, $1,018.6803 | `tests/test_simulate.py` | `make test` |
 | Worked example, starting value and cost | $1,000 | `tests/test_simulate.py` | `make test` |
+| Years with lower volatility than the equal split: minimum variance and risk parity | 17 of 17 | `reports/risk_by_year.json#calmer_years` | `make verify` |
+| Years with lower volatility than the equal split: volatility target | 16 | `reports/risk_by_year.json#calmer_years.vol_target` | `make verify` |
+| Average return in the equal split's 10 worst months: equal split, shrunk minimum variance | 9.5%, 5.7% | `reports/risk_by_year.json#average_return_in_worst_months_pct` | `make verify` |

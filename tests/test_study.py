@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from portfolio_test import demo, rules, settings, simulate, stats, study, verify
-from portfolio_test.data import Panel
+from portfolio_optimization import demo, rules, settings, simulate, stats, study, verify
+from portfolio_optimization.data import Panel
 
 LOCKED: dict[str, dict[str, int]] = demo.SETTINGS | {
     "short_plain": {"days": 250},

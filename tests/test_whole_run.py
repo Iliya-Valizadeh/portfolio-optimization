@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from portfolio_test import data, demo, plots, rules, settings, study, verify
+from portfolio_optimization import data, demo, plots, risk, rules, settings, study, verify
 
 
 def test_the_whole_run(
@@ -49,13 +49,14 @@ def test_the_whole_run(
     with pytest.raises(SystemExit, match="scored once"):
         study.main(["test"])
 
+    risk.main()
     with pytest.raises(SystemExit) as done:
         verify.main()
     assert done.value.code == 0
     assert "0 difference(s)" in capsys.readouterr().out
 
     plots.main()
-    for name in ("leads.png", "growth.png"):
+    for name in ("leads.png", "growth.png", "risk_by_year.png"):
         assert (plots.FIGURES / name).stat().st_size > 10_000
 
 

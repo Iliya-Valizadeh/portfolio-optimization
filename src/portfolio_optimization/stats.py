@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from portfolio_test import settings
+from portfolio_optimization import settings
 
 Array = NDArray[np.float64]
 YEAR = settings.DAYS_A_YEAR

@@ -1,7 +1,7 @@
 import pytest
 
-from portfolio_test.data import Panel
-from portfolio_test.demo import fake_panel
+from portfolio_optimization.data import Panel
+from portfolio_optimization.demo import fake_panel
 
 
 @pytest.fixture(scope="session")

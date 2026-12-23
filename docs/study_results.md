@@ -4,7 +4,8 @@ The [plan](study_plan.md) was committed before this. The test years were scored 
 December 23, 2026. `make verify` rebuilds every test number on this page from the committed
 daily results.
 
-No rule clearly beat the equal split after costs, and none clearly lost to it.
+The lowest-risk mix cut [volatility](glossary.md#volatility) by 26% against the equal split. On the main
+measure, return for each unit of risk, no rule clearly beat the equal split and none clearly lost.
 
 ## The main test
 
@@ -60,6 +61,18 @@ All numbers are after costs.
   risk, so its Sharpe ratio was lower.
 
 ![What $1,000 became under each rule](../reports/figures/growth.png)
+
+## How steady was the lower risk?
+
+I added this view after the test. It describes the same run and changes no setting.
+
+![Risk in each year: the equal split and the lowest-risk mix](../reports/figures/risk_by_year.png)
+
+- [Minimum variance](glossary.md#minimum-variance), plain and shrunk, had lower volatility than the equal split in
+  17 of 17 years. So did [risk parity](glossary.md#risk-parity). The [volatility target](glossary.md#volatility-target) had it in 16.
+- In the equal split's 10 worst months it lost 9.5% on average. Shrunk minimum variance lost 5.7%.
+- Those months were picked because the equal split did badly, so any other rule looks a bit
+  better in them.
 
 ## From practice to the test
 

@@ -1,7 +1,7 @@
 # One command for each step. CI runs the same targets.
 # Every target runs inside the uv environment, so no global installs are needed.
 
-PKG := portfolio_test
+PKG := portfolio_optimization
 RUN := uv run
 DOCS := README.md CLAIMS.md MODEL_CARD.md data/README.md docs
 
@@ -34,7 +34,9 @@ method:
 test-years:
 	$(RUN) python -m $(PKG).study test
 
+# The yearly risk table and the charts, from the committed results.
 figures:
+	$(RUN) python -m $(PKG).risk
 	$(RUN) python -m $(PKG).plots
 
 # Rebuild every published test number from the committed daily results. No download.

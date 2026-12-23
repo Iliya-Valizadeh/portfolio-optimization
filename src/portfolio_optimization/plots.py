@@ -1,4 +1,4 @@
-"""The two charts, drawn from the committed result files."""
+"""The three charts, drawn from the committed result files."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import numpy as np  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
 
-from portfolio_test import rules, settings, simulate, study  # noqa: E402
+from portfolio_optimization import risk, rules, settings, simulate, study  # noqa: E402
 
 FIGURES = Path("reports/figures")
 SURFACE, INK, INK_2, GRID, AXIS = "#ffffff", "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -67,7 +67,12 @@ def leads(results: dict[str, Any], practice: dict[str, Any], path: Path) -> None
     ax.set_xlim(-0.45, 0.45)
     ax.set_xlabel("Change in yearly Sharpe ratio against the equal split, after costs", color=INK_2)
     fig.text(
-        0.02, 0.93, "No rule clearly beat the equal split", color=INK, fontsize=13, weight="bold"
+        0.02,
+        0.93,
+        "Return for each unit of risk, in practice and in the test",
+        color=INK,
+        fontsize=13,
+        weight="bold",
     )
     fig.legend(loc="upper left", bbox_to_anchor=(0.012, 0.905), ncols=2, frameon=False, fontsize=9,
                labelcolor=INK_2, handletextpad=0.6)  # fmt: skip
@@ -120,10 +125,33 @@ def growth(paths: dict[str, simulate.Path], path: Path) -> None:
     _save(fig, path)
 
 
+def risk_by_year(summary: dict[str, Any], path: Path) -> None:
+    """Volatility in each year: the equal split and the lowest-risk mix."""
+    fig, ax = plt.subplots(figsize=(8, 3.9))
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.78, bottom=0.09)
+    _style(ax, "y")
+    equal, calm = (summary["volatility_pct"][r] for r in (rules.BENCHMARK, risk.CALM))
+    x = np.arange(len(equal))
+    ax.bar(x - 0.21, list(equal.values()), 0.38, color=GRAY, label="Equal split")
+    ax.bar(x + 0.21, list(calm.values()), 0.38, color=BLUE, label="Lowest-risk mix")
+    ax.set_xticks(x, list(equal))
+    ax.set_yticks([0, 10, 20, 30], ["0%", "10%", "20%", "30%"])
+    ax.set_xlim(-0.6, len(x) - 0.4)
+    wins, years = summary["calmer_years"][risk.CALM], summary["years"]
+    title = f"The lowest-risk mix had less risk in {wins} of {years} years"
+    fig.text(0.02, 0.93, title, color=INK, fontsize=13, weight="bold")
+    note = "Volatility in each year of the test, after costs. 2026 runs to October"
+    fig.text(0.02, 0.87, note, color=INK_2, fontsize=9)
+    fig.legend(loc="upper right", bbox_to_anchor=(0.99, 0.93), ncols=2, frameon=False, fontsize=9,
+               labelcolor=INK_2)  # fmt: skip
+    _save(fig, path)
+
+
 def main() -> None:
     results = study.read(study.REPORTS / study.RESULTS)
     leads(results, study.read(study.REPORTS / study.PRACTICE), FIGURES / "leads.png")
     growth(study.load_paths(study.REPORTS)[0], FIGURES / "growth.png")
+    risk_by_year(study.read(study.REPORTS / risk.RISK), FIGURES / "risk_by_year.png")
 
 
 if __name__ == "__main__":

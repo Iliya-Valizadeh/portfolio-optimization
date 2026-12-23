@@ -9,7 +9,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import nnls
 
-from portfolio_test import covariance, settings
+from portfolio_optimization import covariance, settings
 
 Array = NDArray[np.float64]
 Setting = Mapping[str, int]

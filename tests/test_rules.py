@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from portfolio_test import covariance, rules, simulate
-from portfolio_test.data import Array, Panel
+from portfolio_optimization import covariance, rules, simulate
+from portfolio_optimization.data import Array, Panel
 
 SETTINGS: dict[str, dict[str, int]] = {
     "equal": {},

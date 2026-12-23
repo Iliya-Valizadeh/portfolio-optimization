@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from portfolio_test import study
+from portfolio_optimization import risk, study
 
 
 def differences(old: Any, new: Any, where: str = "") -> list[str]:
@@ -31,14 +31,15 @@ def rebuild(folder: Path = study.REPORTS) -> list[str]:
     paths, market = study.load_paths(folder)
     fresh = study.summarize(paths, market)
     published = study.read(folder / study.RESULTS)
-    return differences({k: published[k] for k in fresh}, fresh)
+    found = differences({k: published[k] for k in fresh}, fresh)
+    return found + differences(study.read(folder / risk.RISK), risk.from_reports(folder), "risk")
 
 
 def main() -> None:
     found = rebuild()
     for line in found:
         print(line)
-    print(f"verify: {len(found)} difference(s) from {study.RESULTS}")
+    print(f"verify: {len(found)} difference(s) from {study.RESULTS} and {risk.RISK}")
     sys.exit(1 if found else 0)
 
 

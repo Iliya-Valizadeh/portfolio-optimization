@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
 
-from portfolio_test import rules
-from portfolio_test.data import Panel
+from portfolio_optimization import rules
+from portfolio_optimization.data import Panel
 
 Array = NDArray[np.float64]
 
