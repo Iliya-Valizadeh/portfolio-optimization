@@ -37,11 +37,11 @@ from either one.
 | Rule | What it holds | Settings practice can choose |
 |---|---|---|
 | Equal split | The same amount in all 49 industries | None |
-| [Minimum variance](glossary.md#minimum-variance), plain | The mix with the lowest forecast risk, from the plain [covariance](glossary.md#covariance) | Learn from the last 250, 500 or 1,000 days |
+| [Minimum variance](glossary.md#minimum-variance), plain | The mix with the lowest forecast risk, from the plain [covariance](glossary.md#covariance) | Learn from the last 250, 500 or 1,000 days | <!-- not-a-claim -->
 | Minimum variance, shrunk | The same, after Ledoit and Wolf's [shrinkage](glossary.md#shrinkage) | The same three |
 | [Risk parity](glossary.md#risk-parity) | A mix where each industry adds the same risk, from the shrunk covariance | The same three |
 | [Volatility target](glossary.md#volatility-target) | The equal split, partly moved to cash when markets are rough | Learn from 21 or 63 days. Aim for 10%, 12% or 15% a year |
-| [Momentum](glossary.md#momentum) | An equal amount in the industries that rose most | Rank on 126 or 252 days, skip the last 0 or 21 days, hold 10 or 16 industries |
+| [Momentum](glossary.md#momentum) | An equal amount in the industries that rose most | Rank on 126 or 252 days, skip the last 0 or 21 days, hold 10 or 16 industries | <!-- not-a-claim -->
 
 No rule may borrow or sell short. Every rule is fully invested except the volatility target,
 which can hold cash.
@@ -63,12 +63,12 @@ Moving money in or out of Treasury bills is free.
 ## The one main measure
 
 The main measure is the change in yearly [Sharpe ratio](glossary.md#sharpe-ratio) against the
-equal split, after the 10 basis point cost. The Sharpe ratio is the return above cash divided by
+equal split, after the 10 [basis point](glossary.md#basis-point) cost. The Sharpe ratio is the return above cash divided by
 its [volatility](glossary.md#volatility), from daily returns.
 
 The interval comes from the method of Ledoit and Wolf (2008). It is a
 [block bootstrap](glossary.md#block-bootstrap) with blocks of 63 trading days, about three months,
-so a crisis stays in one piece. There are 10,000 redraws.
+so a crisis stays in one piece. There are 10,000 redraws. <!-- not-a-claim -->
 
 Five rules get a try against the equal split. The best of five can look good by luck. So the
 five intervals are widened together, using the largest miss in each redraw (Romano and Wolf).
@@ -103,7 +103,7 @@ with no costs, is shown for reference.
 ## What I expect
 
 I wrote this before any result. Minimum variance and the volatility target will cut volatility.
-Momentum will trade the most. No rule will pass the main test, because about 17 years is short
+Momentum will trade the most. No rule will pass the main test, because about 17 years is short <!-- not-a-claim -->
 for telling two Sharpe ratios apart.
 
 ## If the equal split wins
@@ -113,8 +113,8 @@ Then that is the headline.
 ## Changes after the first commit
 
 1. December 23, 2026, before any portfolio was scored on real data. The plan says that every
-   industry has a full history. One value is missing: Software on March 11, 1971. My loader
-   stopped on it. That day now gets the average of the other 48 industries. It is before the
+   industry has a full history. One value is missing: Software on March 11, 1971. My loader <!-- not-a-claim -->
+   stopped on it. That day now gets the average of the other 48 industries. It is before the <!-- not-a-claim -->
    practice years, and only the first look-back windows can see it. Any other gap still stops the
    run. <!-- not-a-claim -->
 2. December 23, 2026, after practice and before the test. I checked the method on 400 histories
