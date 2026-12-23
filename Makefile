@@ -6,7 +6,7 @@ RUN := uv run
 DOCS := README.md CLAIMS.md MODEL_CARD.md data/README.md docs
 
 .PHONY: setup lint test data practice method test-years funds-data funds-practice funds-method \
-	funds-test figures verify demo check-docs all
+	funds-test figures live live-dry-run verify demo check-docs all
 
 setup:
 	uv sync
@@ -52,6 +52,16 @@ funds-test:
 figures:
 	$(RUN) python -m $(PKG).risk
 	$(RUN) python -m $(PKG).plots
+	$(RUN) python -m $(PKG).fund_study yardstick
+	$(RUN) python -m $(PKG).fund_plots
+
+# Publish next month's weights if it is time, and score the months that are over.
+live:
+	$(RUN) python -m $(PKG).live
+
+# Replay the last two finished months in a temporary folder. It changes nothing here.
+live-dry-run:
+	$(RUN) python -m $(PKG).live --dry-run
 
 # Rebuild every published test number from the committed daily results. No download.
 verify:

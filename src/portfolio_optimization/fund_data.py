@@ -101,6 +101,8 @@ def panel(
     prices = prices.loc[start:end]
     names = [*funds, *mix]
     table = prices[names].dropna(how="all")
+    if table.empty:
+        raise PriceError(f"no prices at all between {start} and {end}")
     check(table)
     dates = pd.DatetimeIndex(table.index)
     returns = table.pct_change().to_numpy(float).copy()

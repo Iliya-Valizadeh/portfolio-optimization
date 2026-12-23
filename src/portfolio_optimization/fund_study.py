@@ -21,6 +21,7 @@ Results = dict[str, dict[int, Result]]  # one result for each rule and cost
 
 RAW = Path("data/raw")
 REPORTS = Path("reports/funds")
+YARDSTICK = "same_risk.json"
 WEIGHTS = "test_trend_weights.csv"
 EVERY = [*PLAYED, *fund_rules.SIDE_TESTS]
 HALF = pd.Timestamp("2018-05-31")
@@ -30,6 +31,13 @@ def last_days(dates: pd.DatetimeIndex) -> NDArray[np.int64]:
     """The row of each month's last trading day. The final row counts only if a month follows."""
     month = np.asarray(dates.year * 12 + dates.month)
     return np.flatnonzero(month[1:] != month[:-1]).astype(np.int64)
+
+
+def grow(w: Array, returns: Array, cash: float) -> tuple[float, Array]:
+    """One day of the portfolio: its return, and the weights that prices leave behind."""
+    grown = w * (1 + returns)
+    total = float(grown.sum() + (1 - w.sum()) * (1 + cash))
+    return total - 1, grown / total
 
 
 def follow(
@@ -51,10 +59,7 @@ def follow(
     for i in range(days):
         d = first + i
         if i > 0:
-            grown = w * (1 + panel.returns[d])
-            total = grown.sum() + (1 - w.sum()) * (1 + panel.cash[d])
-            gross[i] = total - 1
-            w = grown / total
+            gross[i], w = grow(w, panel.returns[d], float(panel.cash[d]))
         if d in trades:
             traded[i] = np.abs(plan - w).sum()
             w = plan
@@ -121,6 +126,21 @@ def compare(results: Results, names: list[str], cost: int, block: int, base: str
             "verdict": "beats" if c.low[i] > 0 else "loses to" if c.high[i] < 0 else "can't tell",
         }
         for i, rule in enumerate(names)
+    }
+
+
+def same_risk_with_cash(results: Results) -> dict[str, float]:
+    """60/40 with enough cash to have the trend rule's risk. Added after the test, as a yardstick.
+
+    It is not a new rule. It says what the lower risk of the trend rule costs.
+    """
+    main = fs.MAIN_COST
+    mix, trend = results[BENCHMARK][main], results[MAIN][main]
+    share = stats.volatility(trend.excess(main)) / stats.volatility(mix.excess(main))
+    return {
+        "share_in_60_40_pct": 100 * share,
+        "yearly_return_pct": stats.yearly_return(share * mix.excess(main) + mix.cash),
+        "trend_yearly_return_pct": stats.yearly_return(trend.net(main)),
     }
 
 
@@ -267,15 +287,25 @@ def step_test(folder: Path) -> None:
     study.write(folder / study.RESULTS, about | summarize(load(folder)))
 
 
+def step_yardstick(folder: Path) -> None:
+    study.write(folder / YARDSTICK, same_risk_with_cash(load(folder)))
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=["download", "practice", "method", "test"])
+    parser.add_argument("step", choices=["download", "practice", "method", "test", "yardstick"])
     step = parser.parse_args(argv).step
     REPORTS.mkdir(parents=True, exist_ok=True)
     if step == "download":
         fund_data.download(RAW)
     else:
-        {"practice": step_practice, "method": step_method, "test": step_test}[step](REPORTS)
+        steps = {
+            "practice": step_practice,
+            "method": step_method,
+            "test": step_test,
+            "yardstick": step_yardstick,
+        }
+        steps[step](REPORTS)
 
 
 if __name__ == "__main__":

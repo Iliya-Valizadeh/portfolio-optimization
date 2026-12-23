@@ -6,7 +6,15 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from portfolio_optimization import fund_data, fund_rules, fund_study, study
+from portfolio_optimization import (
+    fund_data,
+    fund_plots,
+    fund_rules,
+    fund_study,
+    plots,
+    study,
+    verify,
+)
 from portfolio_optimization import fund_settings as fs
 from portfolio_optimization.fund_data import FundPanel
 from tests.conftest import fake_prices
@@ -106,3 +114,8 @@ def test_the_whole_run(
         found["main_test"]["trend"]["low"], abs=1e-3
     )
     assert "Trend" in capsys.readouterr().out
+
+    fund_study.main(["yardstick"])
+    assert verify.rebuild_funds() == []
+    fund_plots.main()
+    assert (plots.FIGURES / "funds_growth.png").stat().st_size > 10_000
