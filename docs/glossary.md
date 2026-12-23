@@ -58,3 +58,16 @@ Buying what has gone up most lately, in the hope that it keeps going.
 
 A way to see how much a result depends on luck. It rebuilds the history many times from random
 blocks of days and looks at how much the answer moves.
+
+## Exchange-traded fund (ETF)
+
+A basket of stocks, bonds or other things that you can buy and sell like one stock.
+
+## Trend signal
+
+A number that says if a price has been going up lately. The bet is that a trend goes on for a
+while.
+
+## Paper portfolio
+
+A portfolio that is only written down. No money is in it.

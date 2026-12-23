@@ -108,3 +108,4 @@ the test again.
 | Years with lower volatility than the equal split: minimum variance and risk parity | 17 of 17 | `reports/risk_by_year.json#calmer_years` | `make verify` |
 | Years with lower volatility than the equal split: volatility target | 16 | `reports/risk_by_year.json#calmer_years.vol_target` | `make verify` |
 | Average return in the equal split's 10 worst months: equal split, shrunk minimum variance | 9.5%, 5.7% | `reports/risk_by_year.json#average_return_in_worst_months_pct` | `make verify` |
+| Second study, look-back days for risk | 125, 250 | `src/portfolio_optimization/fund_settings.py` | `make funds-practice` |
