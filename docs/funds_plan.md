@@ -85,7 +85,7 @@ one bond fund would take most of the money without it.
 5. Trade only part of the way there. The part is smaller when trading costs more:
    `(sqrt(1 + 4k) - 1) / (2k)`, where `k` is the patience setting times the cost over 10 basis
    points. Practice picks a patience of 0.75, 2 or 6. At the main cost that means going two
-   thirds, half or a third of the way.
+   thirds, half or a third of the way. The first purchase goes the whole way.
 
 Step 5 is the trading rate in Gârleanu and Pedersen (2013), with the future counted in full.
 Their costs grow with the size of a trade and mine don't, so I borrow the idea and not the proof.

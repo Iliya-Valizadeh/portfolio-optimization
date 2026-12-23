@@ -5,7 +5,8 @@ PKG := portfolio_optimization
 RUN := uv run
 DOCS := README.md CLAIMS.md MODEL_CARD.md data/README.md docs
 
-.PHONY: setup lint test data practice method test-years figures verify demo check-docs all
+.PHONY: setup lint test data practice method test-years funds-data funds-practice funds-method \
+	funds-test figures verify demo check-docs all
 
 setup:
 	uv sync
@@ -33,6 +34,19 @@ method:
 # The one run on 2010 to 2026. It refuses to run again once reports/test.json exists.
 test-years:
 	$(RUN) python -m $(PKG).study test
+
+# The second study, on funds. The same four steps, and the test runs once here too.
+funds-data:
+	$(RUN) python -m $(PKG).fund_study download
+
+funds-practice:
+	$(RUN) python -m $(PKG).fund_study practice
+
+funds-method:
+	$(RUN) python -m $(PKG).fund_study method
+
+funds-test:
+	$(RUN) python -m $(PKG).fund_study test
 
 # The yearly risk table and the charts, from the committed results.
 figures:
