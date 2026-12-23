@@ -62,18 +62,20 @@ def min_variance_short(cov: Array) -> Array:
     return np.asarray(x / x.sum(), dtype=float)
 
 
-def risk_parity(cov: Array, tolerance: float = 1e-10) -> Array:
-    """The mix where each industry adds the same share of the variance (Maillard and others, 2010).
+def risk_parity(cov: Array, share: Array | None = None, tolerance: float = 1e-10) -> Array:
+    """The mix where each holding adds a set share of the variance (Maillard and others, 2010).
 
-    It minimizes x'Cx/2 - sum(log(x))/n with Newton steps that are shortened far from the answer.
+    The shares are equal unless `share` says otherwise. It minimizes x'Cx/2 - sum(share * log(x))
+    with Newton steps that are shortened far from the answer.
     """
     n = len(cov)
+    b = np.full(n, 1 / n) if share is None else share
     c = cov / np.trace(cov) * n
     x = 1 / np.sqrt(np.diag(c) * c.sum() / n)
     for _ in range(200):
-        gradient = c @ x - 1 / (n * x)
-        step = np.linalg.solve(c + np.diag(1 / (n * x**2)), gradient)
-        size = float(np.sqrt(n * gradient @ step))
+        gradient = c @ x - b / x
+        step = np.linalg.solve(c + np.diag(b / x**2), gradient)
+        size = float(np.sqrt(gradient @ step / float(np.min(b))))
         x = x - step / (1 + size) if size > 0.25 else x - step
         if size < tolerance:
             return np.asarray(x / x.sum(), dtype=float)

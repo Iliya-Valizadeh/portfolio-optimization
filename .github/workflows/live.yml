@@ -1,0 +1,81 @@
+name: Live portfolio
+
+# In the last days of a month, publish what the paper portfolios will hold next month. In the
+# first days of a month, score the one that just ended. The program knows the exchange's
+# holidays and decides if there is anything to do. It tries several times because Yahoo is
+# sometimes late. A month that has weights never gets new ones, and the program refuses to
+# publish after noon in New York on the day of the trade.
+#
+# On a pull request it only rehearses: it replays two finished months and commits nothing.
+
+on:
+  schedule:
+    - cron: "17 1 1-5,24-31 * *"
+    - cron: "47 11 1-5,24-31 * *"
+    - cron: "23 14 1-5,24-31 * *"
+    - cron: "47 22 1-5,24-31 * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/live.yml"
+      - "src/**"
+      - "uv.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install pinned packages
+        run: uv sync --locked
+
+      - name: Replay the last two finished months with real prices
+        run: make live-dry-run
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install pinned packages
+        run: uv sync --locked
+
+      - name: Publish the next month and score the last one
+        run: make live
+
+      # This runs even if the step above failed, so weights that were written are not lost when
+      # only the score had a problem.
+      - name: Commit the new lines
+        if: ${{ !cancelled() }}
+        run: |
+          git add reports/live
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Live portfolio $(date -u +%Y-%m-%d)"
+          git push || (git pull --rebase && git push)

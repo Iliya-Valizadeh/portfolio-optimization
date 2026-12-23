@@ -14,3 +14,15 @@ then, so `reports/test.json` holds the SHA-256 hash of each file.
 
 What I committed is my own output: each rule's daily return before costs, its trades and its
 average mix. `make verify` rebuilds every test number from those files, with no download.
+
+## The second study
+
+`make funds-data` fetches daily prices of 35 funds from Yahoo Finance, with the short-term
+Treasury bill rate, into `raw/fund_prices.csv`. The prices include dividends. I don't publish them, because they
+are Yahoo's. The hash of the file I used is in `reports/funds/test.json`.
+
+- The code stops if a fund has no price on a day, or if a price moves more than 30% in one day.
+- Yahoo updates old prices after each dividend. A new download has other price levels, but the
+  returns should stay the same apart from rounding.
+- The live job downloads what it needs each month. It publishes weights, the portfolios' own
+  returns and scores.

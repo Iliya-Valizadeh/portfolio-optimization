@@ -49,6 +49,7 @@ def test_the_whole_run(
     with pytest.raises(SystemExit, match="scored once"):
         study.main(["test"])
 
+    monkeypatch.setattr(verify, "rebuild_funds", lambda: [])  # it has a test of its own
     risk.main()
     with pytest.raises(SystemExit) as done:
         verify.main()

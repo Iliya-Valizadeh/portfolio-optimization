@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -80,12 +81,18 @@ def table(paths: dict[str, simulate.Path], cost: float) -> Array:
     return np.column_stack([p.excess(cost) for p in paths.values()])
 
 
+def trading_days(start: str, end: str) -> int:
+    """About how many trading days lie between two dates, without opening the data."""
+    return round(len(pd.bdate_range(start, end)) * settings.DAYS_A_YEAR / 260.9)
+
+
 def check_method(
     excess: Array,
     days: int,
     histories: int = 400,
     resamples: int = 400,
     steps: tuple[float, ...] = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+    names: Sequence[str] = tuple(rules.CHALLENGERS),
 ) -> dict[str, Any]:
     """How often does the test name a winner when there is none, and how big a gain does it find?
 
@@ -129,13 +136,13 @@ def check_method(
         "block": block,
         "any_interval_wrong_pct": 100 * any_wrong,
         "any_false_winner_pct": 100 * any_false_winner,
-        "false_winner_pct": dict(zip(rules.CHALLENGERS, 100 * above.mean(axis=0), strict=True)),
-        "false_loser_pct": dict(zip(rules.CHALLENGERS, 100 * below.mean(axis=0), strict=True)),
+        "false_winner_pct": dict(zip(names, 100 * above.mean(axis=0), strict=True)),
+        "false_loser_pct": dict(zip(names, 100 * below.mean(axis=0), strict=True)),
         "found_pct_by_true_gain": {
-            f"{s:.1f}": dict(zip(rules.CHALLENGERS, (100 * share[j]).tolist(), strict=True))
+            f"{s:.1f}": dict(zip(names, (100 * share[j]).tolist(), strict=True))
             for j, s in enumerate(steps)
         },
-        "gain_found_80_pct_of_the_time": dict(zip(rules.CHALLENGERS, needed, strict=True)),
+        "gain_found_80_pct_of_the_time": dict(zip(names, needed, strict=True)),
     }
 
 
@@ -284,8 +291,7 @@ def step_method(folder: Path) -> None:
     panel = data.load(RAW, settings.PRACTICE[1])
     locked = read(folder / LOCKED)
     paths = {r: simulate.run(panel, r, locked[r], *settings.PRACTICE) for r in PLAYED}
-    years = pd.bdate_range(*settings.TEST)
-    days = round(len(years) * settings.DAYS_A_YEAR / 260.9)
+    days = trading_days(*settings.TEST)
     excess = table(paths, settings.MAIN_COST)
     # The same check on made-up normal days with the same risks. It shows if the code is right.
     rng = np.random.default_rng(settings.SEED)

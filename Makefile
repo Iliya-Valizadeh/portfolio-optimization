@@ -5,7 +5,8 @@ PKG := portfolio_optimization
 RUN := uv run
 DOCS := README.md CLAIMS.md MODEL_CARD.md data/README.md docs
 
-.PHONY: setup lint test data practice method test-years figures verify demo check-docs all
+.PHONY: setup lint test data practice method test-years funds-data funds-practice funds-method \
+	funds-test figures live live-dry-run verify demo check-docs all
 
 setup:
 	uv sync
@@ -34,10 +35,33 @@ method:
 test-years:
 	$(RUN) python -m $(PKG).study test
 
+# The second study, on funds. The same four steps, and the test runs once here too.
+funds-data:
+	$(RUN) python -m $(PKG).fund_study download
+
+funds-practice:
+	$(RUN) python -m $(PKG).fund_study practice
+
+funds-method:
+	$(RUN) python -m $(PKG).fund_study method
+
+funds-test:
+	$(RUN) python -m $(PKG).fund_study test
+
 # The yearly risk table and the charts, from the committed results.
 figures:
 	$(RUN) python -m $(PKG).risk
 	$(RUN) python -m $(PKG).plots
+	$(RUN) python -m $(PKG).fund_study yardstick
+	$(RUN) python -m $(PKG).fund_plots
+
+# Publish next month's weights if it is time, and score the months that are over.
+live:
+	$(RUN) python -m $(PKG).live
+
+# Replay the last two finished months in a temporary folder. It changes nothing here.
+live-dry-run:
+	$(RUN) python -m $(PKG).live --dry-run
 
 # Rebuild every published test number from the committed daily results. No download.
 verify:

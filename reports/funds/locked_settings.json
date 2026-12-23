@@ -1,0 +1,17 @@
+{
+ "mix": {},
+ "equal": {},
+ "equal_risk": {
+  "days": 125
+ },
+ "lowest_risk": {
+  "days": 250
+ },
+ "trend": {
+  "signal_days": [
+   252
+  ],
+  "risk_target": 6,
+  "patience": 0.75
+ }
+}

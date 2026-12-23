@@ -108,3 +108,68 @@ the test again.
 | Years with lower volatility than the equal split: minimum variance and risk parity | 17 of 17 | `reports/risk_by_year.json#calmer_years` | `make verify` |
 | Years with lower volatility than the equal split: volatility target | 16 | `reports/risk_by_year.json#calmer_years.vol_target` | `make verify` |
 | Average return in the equal split's 10 worst months: equal split, shrunk minimum variance | 9.5%, 5.7% | `reports/risk_by_year.json#average_return_in_worst_months_pct` | `make verify` |
+| Second study, look-back days for risk | 125, 250 | `src/portfolio_optimization/fund_settings.py` | `make funds-practice` |
+| Second study: days and months in the test | 4,253 days, 203 months | `reports/funds/test.json` | `make verify` |
+| Funds, 60/40: return, volatility, Sharpe ratio, drawdown, turnover | 9.3% (5.1 to 13.6); 10.4% (8.8 to 12.3); 0.76 (0.36 to 1.21); 21.6% (11.5 to 32.8); 18% (16 to 21) | `reports/funds/test.json#rules.mix` | `make verify` |
+| Funds, Equal split: return, volatility, Sharpe ratio, drawdown, turnover | 7.1% (3.0 to 11.1); 9.8% (8.7 to 11.1); 0.59 (0.19 to 1.02); 20.4% (11.9 to 33.9); 33% (31 to 36) | `reports/funds/test.json#rules.equal` | `make verify` |
+| Funds, Equal risk: return, volatility, Sharpe ratio, drawdown, turnover | 5.8% (2.6 to 8.9); 7.1% (6.3 to 8.0); 0.61 (0.17 to 1.07); 17.9% (9.4 to 25.7); 73% (67 to 79) | `reports/funds/test.json#rules.equal_risk` | `make verify` |
+| Funds, Lowest risk: return, volatility, Sharpe ratio, drawdown, turnover | 6.2% (3.2 to 9.3); 6.7% (5.9 to 7.6); 0.71 (0.26 to 1.21); 17.2% (8.9 to 24.5); 120% (109 to 135) | `reports/funds/test.json#rules.lowest_risk` | `make verify` |
+| Funds, Trend: return, volatility, Sharpe ratio, drawdown, turnover | 5.3% (2.6 to 7.9); 6.3% (5.7 to 7.1); 0.60 (0.19 to 1.02); 14.8% (7.8 to 21.3); 182% (158 to 207) | `reports/funds/test.json#rules.trend` | `make verify` |
+| Funds, 60/40: worst months, value of $1,000 | 5.2%, $4,513 | `reports/funds/test.json#rules.mix` | `make verify` |
+| Funds, Equal split: change in volatility, worst months, value of $1,000 | 6% (11 to 1), 4.5%, $3,184 | `reports/funds/test.json#rules.equal` | `make verify` |
+| Funds, Equal risk: change in volatility, worst months, value of $1,000 | 32% (37 to 25), 3.1%, $2,579 | `reports/funds/test.json#rules.equal_risk` | `make verify` |
+| Funds, Lowest risk: change in volatility, worst months, value of $1,000 | 36% (40 to 30), 2.6%, $2,759 | `reports/funds/test.json#rules.lowest_risk` | `make verify` |
+| Funds, Trend: change in volatility, worst months, value of $1,000 | 40% (45 to 33), 2.4%, $2,377 | `reports/funds/test.json#rules.trend` | `make verify` |
+| Funds, Trend: change in Sharpe ratio, interval, p | 0.16 (0.55 to 0.23), 0.42 | `reports/funds/test.json#main_test.trend` | `make verify` |
+| Funds, Equal split: change in Sharpe ratio, interval, p | 0.17 (0.48 to 0.14), 0.35 | `reports/funds/test.json#other_rules.equal` | `make verify` |
+| Funds, Equal risk: change in Sharpe ratio, interval, p | 0.15 (0.57 to 0.26), 0.62 | `reports/funds/test.json#other_rules.equal_risk` | `make verify` |
+| Funds, Lowest risk: change in Sharpe ratio, interval, p | 0.06 (0.53 to 0.42), 0.96 | `reports/funds/test.json#other_rules.lowest_risk` | `make verify` |
+| Second study: 60/40 with cash at the same risk | 60%, 6.3%, 5.3% | `reports/funds/same_risk.json` | `make verify` |
+| Side test, Trend without its signal: change in Sharpe ratio, interval | 0.023, 0.02 (0.26 to 0.31) | `reports/funds/test.json#side_tests.trend_no_signal` | `make verify` |
+| Side test, Trend without its signal: Sharpe ratio, turnover, drawdown | 0.58, 37%, 15.8% | `reports/funds/test.json#rules.trend_no_signal` | `make verify` |
+| Side test, Trend, trading the whole way: change in Sharpe ratio, interval | 0.002, 0.00 (0.04 to 0.05) | `reports/funds/test.json#side_tests.trend_all_at_once` | `make verify` |
+| Side test, Trend, trading the whole way: Sharpe ratio, turnover, drawdown | 0.60, 251%, 15.3% | `reports/funds/test.json#rules.trend_all_at_once` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 0, trend | 0.12 | `reports/funds/test.json#main_test_at_other_costs.0.trend.change_in_sharpe` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 0, the other three | 0.17, 0.14, 0.04 | `reports/funds/test.json#other_rules_at_other_costs.0` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 10, trend | 0.16 | `reports/funds/test.json#main_test_at_other_costs.10.trend.change_in_sharpe` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 10, the other three | 0.17, 0.15, 0.06 | `reports/funds/test.json#other_rules_at_other_costs.10` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 25, trend | 0.19 | `reports/funds/test.json#main_test_at_other_costs.25.trend.change_in_sharpe` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 25, the other three | 0.17, 0.17, 0.08 | `reports/funds/test.json#other_rules_at_other_costs.25` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 50, trend | 0.22 | `reports/funds/test.json#main_test_at_other_costs.50.trend.change_in_sharpe` | `make verify` |
+| Funds: change in Sharpe ratio at a cost of 50, the other three | 0.18, 0.19, 0.12 | `reports/funds/test.json#other_rules_at_other_costs.50` | `make verify` |
+| Funds: main interval with 21-day and 126-day blocks | 0.54, 0.22, 0.53, 0.21 | `reports/funds/test.json#main_test_with_other_blocks` | `make verify` |
+| Funds: Sharpe ratios, 2010 to May 2018, 60/40 first | 1.06, 0.68, 0.98, 1.23, 0.86 | `reports/funds/test.json#halves_sharpe.2010 to May 2018` | `make verify` |
+| Funds: Sharpe ratios, June 2018 to 2026, 60/40 first | 0.57, 0.52, 0.36, 0.35, 0.38 | `reports/funds/test.json#halves_sharpe.June 2018 to 2026` | `make verify` |
+| Funds: return in 2010, 60/40 first | 11.9%, 15.7%, 13.9%, 11.4%, 6.9% | `reports/funds/test.json#yearly_return_by_year_pct.2010` | `make verify` |
+| Funds: return in 2011, 60/40 first | 4.5%, 4.4%, 11.8%, 17.4%, 7.3% | `reports/funds/test.json#yearly_return_by_year_pct.2011` | `make verify` |
+| Funds: return in 2012, 60/40 first | 11.1%, 10.8%, 7.5%, 6.0%, 6.1% | `reports/funds/test.json#yearly_return_by_year_pct.2012` | `make verify` |
+| Funds: return in 2013, 60/40 first | 17.5%, 2.3%, 0.8%, 5.7%, 7.1% | `reports/funds/test.json#yearly_return_by_year_pct.2013` | `make verify` |
+| Funds: return in 2014, 60/40 first | 10.5%, 2.2%, 3.6%, 5.9%, 5.7% | `reports/funds/test.json#yearly_return_by_year_pct.2014` | `make verify` |
+| Funds: return in 2015, 60/40 first | 1.1%, 6.3%, 5.1%, 2.6%, 0.4% | `reports/funds/test.json#yearly_return_by_year_pct.2015` | `make verify` |
+| Funds: return in 2016, 60/40 first | 8.2%, 9.1%, 7.2%, 7.1%, 0.4% | `reports/funds/test.json#yearly_return_by_year_pct.2016` | `make verify` |
+| Funds: return in 2017, 60/40 first | 14.1%, 15.5%, 13.2%, 11.5%, 14.0% | `reports/funds/test.json#yearly_return_by_year_pct.2017` | `make verify` |
+| Funds: return in 2018, 60/40 first | 2.3%, 6.7%, 3.2%, 2.4%, 9.6% | `reports/funds/test.json#yearly_return_by_year_pct.2018` | `make verify` |
+| Funds: return in 2019, 60/40 first | 21.9%, 19.1%, 15.6%, 17.2%, 17.1% | `reports/funds/test.json#yearly_return_by_year_pct.2019` | `make verify` |
+| Funds: return in 2020, 60/40 first | 14.6%, 12.4%, 5.8%, 6.4%, 3.4% | `reports/funds/test.json#yearly_return_by_year_pct.2020` | `make verify` |
+| Funds: return in 2021, 60/40 first | 15.7%, 11.9%, 6.2%, 7.2%, 3.4% | `reports/funds/test.json#yearly_return_by_year_pct.2021` | `make verify` |
+| Funds: return in 2022, 60/40 first | 15.9%, 9.2%, 11.6%, 10.5%, 2.1% | `reports/funds/test.json#yearly_return_by_year_pct.2022` | `make verify` |
+| Funds: return in 2023, 60/40 first | 17.6%, 9.0%, 7.1%, 4.1%, 5.2% | `reports/funds/test.json#yearly_return_by_year_pct.2023` | `make verify` |
+| Funds: return in 2024, 60/40 first | 15.0%, 7.4%, 6.4%, 6.2%, 6.9% | `reports/funds/test.json#yearly_return_by_year_pct.2024` | `make verify` |
+| Funds: return in 2025, 60/40 first | 13.5%, 20.8%, 15.9%, 7.0%, 14.8% | `reports/funds/test.json#yearly_return_by_year_pct.2025` | `make verify` |
+| Funds: return in 2026, 60/40 first | 5.0%, 7.3%, 6.9%, 10.7%, 6.0% | `reports/funds/test.json#yearly_return_by_year_pct.2026` | `make verify` |
+| Funds, Equal split: average holdings | 25%, 25%, 25%, 25%, 0% | `reports/funds/test.json#average_holdings_pct.equal` | `make funds-test` |
+| Funds, Equal risk: average holdings | 20%, 15%, 45%, 20%, 0% | `reports/funds/test.json#average_holdings_pct.equal_risk` | `make funds-test` |
+| Funds, Lowest risk: average holdings | 34%, 2%, 43%, 21%, 0% | `reports/funds/test.json#average_holdings_pct.lowest_risk` | `make funds-test` |
+| Funds, Trend: average holdings | 23%, 12%, 23%, 13%, 29% | `reports/funds/test.json#average_holdings_pct.trend` | `make funds-test` |
+| Second study: settings tried on the practice years | 33 | `reports/funds/practice.json#settings_tried` | `make funds-practice` |
+| Funds, 60/40: practice Sharpe ratio | 0.29 | `reports/funds/practice.json#rules.mix.best.sharpe` | `make funds-practice` |
+| Funds, Equal split: practice Sharpe ratio | 0.45 | `reports/funds/practice.json#rules.equal.best.sharpe` | `make funds-practice` |
+| Funds, Equal risk: practice Sharpe ratio | 0.69 | `reports/funds/practice.json#rules.equal_risk.best.sharpe` | `make funds-practice` |
+| Funds, Lowest risk: practice Sharpe ratio | 0.56 | `reports/funds/practice.json#rules.lowest_risk.best.sharpe` | `make funds-practice` |
+| Funds, Trend: practice Sharpe ratio | 0.82 | `reports/funds/practice.json#rules.trend.best.sharpe` | `make funds-practice` |
+| Trend settings: signal months, risk target, patience, and the choices | 12, 6, 0.75, 8, 10, 2, 3 | `docs/funds_plan.md` | `make funds-practice` |
+| Second study, method check: histories, wrong intervals | 400, 4.25% | `reports/funds/method_check.json` | `make funds-method` |
+| Second study, method check: true gains of 0.5 and 0.6 found | 48%, 67% | `reports/funds/method_check.json` | `make funds-method` |
+| Second study, method check: the true gains in that line | 0.5, 0.6 | `src/portfolio_optimization/study.py` | `make funds-method` |
+| Second study: funds in the test, and funds in both sets of years | 16, 35 | `tests/test_fund_data.py` | `make test` |
+| Largest daily price move that the fund code accepts | 30% | `src/portfolio_optimization/fund_data.py` | `make funds-data` |
