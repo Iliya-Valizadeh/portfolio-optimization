@@ -5,9 +5,12 @@
 I wrote the rules down before the code that scores them and picked every setting on earlier
 years. Then I ran the test once.
 
-A second study adds bonds, gold and other countries, with funds people can buy. From January 2027
-its portfolios run [live on paper](reports/live/README.md). The weights are published before each
-month starts and scored after it ends. First score in early February 2027.
+**Then I built one from stocks, bonds, gold and other countries. It had 40% less risk than the usual
+60/40 portfolio. In 2022, when stocks and bonds both fell, it lost 2.1% and 60/40 lost 15.9%.** It
+also earned less over the whole test, 5.3% a year against 9.3%.
+
+From January 2027 it runs [live on paper](reports/live/README.md). The weights are published before
+each month starts and scored after it ends. First score in early February 2027.
 
 ![Risk in each year: the equal split and the lowest-risk mix](reports/figures/risk_by_year.png)
 
@@ -86,8 +89,8 @@ a year and trades more slowly when it costs more. I compared it with the 60/40 p
 | Sharpe ratio | **0.76** | 0.60 |
 | Return a year | **9.3%** | 5.3% |
 
-- It had 40% less risk, and it earned less. On my main question, return for each unit of risk, the
-  data can't tell the two apart. The change is -0.16, with an interval from -0.55 to +0.23.
+- It cut the risk by 40% and the worst drop by about a third, and it earned less. On my main
+  question, return for each unit of risk, the data can't tell the two apart. The change is -0.16, with an interval from -0.55 to +0.23.
 - Keeping 40% in cash and the rest in 60/40 would have had the same risk and earned about one point
   more a year. So the extra work did not pay in these years.
 - The [trend signal](docs/glossary.md#trend-signal) itself added almost nothing.
