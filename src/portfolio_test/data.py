@@ -23,6 +23,8 @@ FILES = {
     "ff3_daily.zip": LIBRARY + "F-F_Research_Data_Factors_daily_CSV.zip",
     "ff3_monthly.zip": LIBRARY + "F-F_Research_Data_Factors_CSV.zip",
 }
+# The only missing cell since 1970. It gets the average of the other 48 industries that day.
+KNOWN_GAPS = [(pd.Timestamp("1971-03-11"), "Softw")]
 
 
 @dataclass(frozen=True)
@@ -94,6 +96,9 @@ def load(folder: Path, end: str) -> Panel:
     f = read_table(folder / "ff3_daily.zip", 8).loc[settings.DATA_START : end]
     if r.shape[1] != settings.INDUSTRIES:
         raise ValueError(f"expected {settings.INDUSTRIES} industries, found {r.shape[1]}")
+    for day, name in KNOWN_GAPS:
+        if day in r.index and name in r.columns:
+            r.loc[day, name] = r.loc[day].drop(name).mean()
     if r.isna().to_numpy().any():
         raise ValueError("an industry has a missing day")
     if not r.index.equals(f.index) or not r.index.is_monotonic_increasing or r.index.has_duplicates:

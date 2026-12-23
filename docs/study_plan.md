@@ -109,3 +109,11 @@ for telling two Sharpe ratios apart.
 ## If the equal split wins
 
 Then that is the headline.
+
+## Changes after the first commit
+
+1. December 23, 2026, before any portfolio was scored on real data. The plan says that every
+   industry has a full history. One value is missing: Software on March 11, 1971. My loader
+   stopped on it. That day now gets the average of the other 48 industries. It is before the
+   practice years, and only the first look-back windows can see it. Any other gap still stops the
+   run. <!-- not-a-claim -->
