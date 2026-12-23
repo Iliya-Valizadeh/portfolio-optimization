@@ -86,6 +86,12 @@ def test_live_gives_the_same_months_as_the_study(yahoo: Yahoo, tmp_path: Path) -
     assert (tmp_path / "live.png").stat().st_size > 10_000
 
 
+def test_a_month_is_scored_once_it_is_over() -> None:
+    january = pd.Period("2027-01", "M")
+    assert not live.month_is_over(january, at("2027-01-31T23:00"))
+    assert live.month_is_over(january, at("2027-02-01T00:30"))
+
+
 def test_a_second_run_changes_nothing(yahoo: Yahoo, tmp_path: Path) -> None:
     live.update(tmp_path, at("2026-12-30T18:47"), yahoo)
     before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}

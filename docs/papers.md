@@ -17,6 +17,16 @@ takes from it. "In full" means every page. Most of them are about
 | Jagannathan and Ma, Risk Reduction in Large Portfolios (2003) | The abstract only | A ban on short selling works like shrinkage. So I added two side tests that may sell short |
 | Moreira and Muir, Volatility-Managed Portfolios (2017) | Only what the 2020 paper says about it | The idea behind the volatility target |
 
+### For the second study
+
+| Paper | How much was read | What the study takes from it |
+|---|---|---|
+| Moskowitz, Ooi and Pedersen, Time Series Momentum (2012) | The abstract, the introduction and the part that builds the signal | The [trend signal](glossary.md#trend-signal): compare a fund's own past return with cash |
+| Hurst, Ooi and Pedersen, A Century of Evidence on Trend-Following Investing (2017) | The first pages: data and method | Averaging several look-back periods, and scaling to a risk target |
+| Gârleanu and Pedersen, Dynamic Trading with Predictable Returns and Transaction Costs (2013) | The introduction and the second proposition | Trading only part of the way, and less when it costs more |
+| Harvey and others, The Impact of Volatility Targeting (2018) | The first pages | A reason to expect that a risk target makes bad months milder |
+| Faber, A Quantitative Approach to Tactical Asset Allocation (2013 update) | The first part | A simple trend rule on stocks, bonds and commodities that holds cash when there is no trend |
+
 ## How my result compares
 
 - DeMiguel, Garlappi and Uppal found that no model was consistently better than the equal split.
@@ -26,3 +36,6 @@ takes from it. "In full" means every page. Most of them are about
   years give the same order, but the gaps are too small to call. <!-- not-a-claim -->
 - Ledoit and Wolf tested shrinkage on groups of 30 to 500 single stocks. My 49 industries are <!-- not-a-claim -->
   averages of many stocks, and I learn from 500 days. So there is less error to remove.
+- Hurst and his coauthors found that following trends paid off over a century. They used 67 markets
+  and could also bet on falling prices. My trend portfolio has 16 funds and never sells short, <!-- not-a-claim -->
+  and its signal added almost nothing.

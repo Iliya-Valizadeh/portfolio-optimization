@@ -75,8 +75,8 @@ def month_to_publish(now: datetime) -> pd.Period | None:
 
 
 def month_is_over(month: pd.Period, now: datetime) -> bool:
-    """True from the day after the month's last trading day."""
-    return now.astimezone(NEW_YORK).date() > nyse.last_two(month)[1].date()
+    """True from the first day of the next month."""
+    return pd.Period(now.astimezone(NEW_YORK).date(), "M") > month
 
 
 def prices_for(fetch: Fetcher, start: pd.Timestamp, end: pd.Timestamp) -> FundPanel:
@@ -334,7 +334,7 @@ def rehearse(folder: Path, today: datetime, fetch: Fetcher) -> list[str]:
         decide = nyse.last_two(month - 1)[0]
         evening = datetime(decide.year, decide.month, decide.day, 18, 47, tzinfo=NEW_YORK)
         problems += update(folder, evening, fetch)
-    after = nyse.last_two(done)[1] + pd.Timedelta(days=1)
+    after = (done + 1).start_time
     morning = datetime(after.year, after.month, after.day, 9, tzinfo=NEW_YORK)
     return problems + update(folder, morning, fetch)
 

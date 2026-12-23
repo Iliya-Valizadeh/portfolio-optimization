@@ -67,6 +67,12 @@ def test_the_panel_never_holds_a_day_after_its_end() -> None:
     )
 
 
+def test_the_number_of_funds_is_the_one_in_the_docs() -> None:
+    assert len(fs.TEST_FUNDS) == 16
+    groups = (fs.TEST_FUNDS, fs.TEST_MIX, fs.PRACTICE_FUNDS, fs.PRACTICE_MIX)
+    assert len({name for g in groups for name in g}) == 35
+
+
 def test_download_asks_for_every_fund_once(tmp_path: Path) -> None:
     asked = []
 

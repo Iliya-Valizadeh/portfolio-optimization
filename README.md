@@ -5,6 +5,10 @@
 I wrote the rules down before the code that scores them and picked every setting on earlier
 years. Then I ran the test once.
 
+A second study adds bonds, gold and other countries, with funds people can buy. From January 2027
+its portfolios run [live on paper](reports/live/README.md). The weights are published before each
+month starts and scored after it ends. First score in early February 2027.
+
 ![Risk in each year: the equal split and the lowest-risk mix](reports/figures/risk_by_year.png)
 
 | 2010 to 2026, after trading costs | Equal split | Lowest-risk mix |
@@ -37,6 +41,7 @@ make demo      # made-up returns, no download
 make verify    # rebuilds every test number from the committed daily results
 make data      # downloads the industry returns from Kenneth French's site
 make practice  # scores all 23 settings on the practice years again
+make live-dry-run  # replays the live job for two finished months, with Yahoo prices
 ```
 
 `make test-years` refuses to run, because the test years were already scored.
@@ -67,6 +72,37 @@ rule wins only if its whole interval is above zero. The lowest-risk mix above is
 
 [Every rule, cost level and year](docs/study_results.md).
 
+### Second study: stocks, bonds, gold and other countries
+
+This one uses 16 funds. The trend portfolio puts money in what has been going up, aims for 6% risk
+a year and trades more slowly when it costs more. I compared it with the 60/40 portfolio, which is
+60% US stocks and 40% US bonds. The test covers January 2010 to November 2026.
+
+| After trading costs | 60/40 | Trend portfolio |
+|---|---|---|
+| Volatility | 10.4% | **6.3%** |
+| Worst drawdown | 21.6% | **14.8%** |
+| Return in 2022, when stocks and bonds both fell | -15.9% | **-2.1%** |
+| Sharpe ratio | **0.76** | 0.60 |
+| Return a year | **9.3%** | 5.3% |
+
+- It had 40% less risk, and it earned less. On my main question, return for each unit of risk, the
+  data can't tell the two apart. The change is -0.16, with an interval from -0.55 to +0.23.
+- Keeping 40% in cash and the rest in 60/40 would have had the same risk and earned about one point
+  more a year. So the extra work did not pay in these years.
+- The [trend signal](docs/glossary.md#trend-signal) itself added almost nothing.
+
+![What $1,000 became, and how far each portfolio fell below its own high](reports/figures/funds_growth.png)
+
+[Plan](docs/funds_plan.md) and [full results](docs/funds_results.md).
+
+### Live
+
+The past is already known, so a test on it proves less. From January 2027 five portfolios run on
+paper, in months that nobody has seen. A [scheduled job](.github/workflows/live.yml) writes next month's weights before the
+last close of the month. It refuses to publish late, and it never fills in a month it missed. The
+[live page](reports/live/README.md) shows what they hold and, from February 2027, how they did.
+
 ## How I worked
 
 1. The [plan](docs/study_plan.md) came first, built on these [papers](docs/papers.md). It is the first
@@ -80,6 +116,8 @@ rule wins only if its whole interval is above zero. The lowest-risk mix above is
 Before the test I wrote three guesses. Minimum variance and the volatility target would cut
 volatility, momentum would trade the most, and no rule would pass. All three came true.
 
+The second study went the same way. Its plan and settings were on GitHub before its test was scored.
+
 ## How it works
 
 - At the last close of each month, a rule looks at past returns and decides what to hold. It
@@ -90,15 +128,18 @@ volatility, momentum would trade the most, and no rule would pass. All three cam
   [example you can check by hand](docs/worked_example.md).
 - [stats.py](src/portfolio_optimization/stats.py) has the [block bootstrap](docs/glossary.md#block-bootstrap). It widens the five
   intervals together, because the best of five can look good by luck.
+- [fund_rules.py](src/portfolio_optimization/fund_rules.py) has the rules of the second study, and
+  [live.py](src/portfolio_optimization/live.py) runs them each month. A test checks that both give the same returns.
 - The tests change future prices and check that no past decision moves.
 
 ## What's weak
 
 - About seventeen years is short. For minimum variance, even a true gain of 0.6 would often be missed.
-- These are portfolios on paper. I haven't traded them, and nobody can buy these exact
-  industries.
-- The cost is my guess. It leaves out taxes, fund fees and the effect of big orders.
-- The commit dates come from my own computer.
+- These are portfolios on paper. I haven't traded them, and nobody can buy the 49 industries of the
+  first study.
+- The cost is my guess. It leaves out taxes and the effect of big orders.
+- I knew roughly what markets did after 2010 when I wrote the rules. Only the live months are free
+  of that.
 
 [The full list](docs/whats_weak.md).
 
@@ -108,6 +149,9 @@ volatility, momentum would trade the most, and no rule would pass. All three cam
 |---|---|
 | [Plan](docs/study_plan.md) | The rules and the test, committed first |
 | [Results](docs/study_results.md) | Every rule, cost level, block length and year |
+| [Second plan](docs/funds_plan.md) | The fund study: rules, years and test |
+| [Second results](docs/funds_results.md) | Every number of the fund study |
+| [Live page](reports/live/README.md) | What the paper portfolios hold now |
 | [Worked example](docs/worked_example.md) | Two industries and four days, by hand |
 | [Papers](docs/papers.md) | The papers behind the plan, and what each one gave it |
 | [What's weak](docs/whats_weak.md) | Every limit, the biggest first |
@@ -123,12 +167,12 @@ which forecasts risk on the same industries.
 <!-- repo-map:start -->
 | Path | What it holds |
 |---|---|
-| `.github/` | CI: tests, docs checks and web links |
+| `.github/` | CI, and the monthly live job |
 | `CLAIMS.md` | Every number in the docs, with its source file and command |
 | `data/` | How to get the returns. They are not committed |
 | `docs/` | Plan, results, example, papers, limits and glossary |
 | `Makefile` | One command for each step |
-| `reports/` | Practice scores, locked settings, test results and daily returns |
+| `reports/` | Practice scores, locked settings, test results, daily returns and the live portfolio |
 | `src/` | The package code |
 | `tests/` | Checks for look-ahead, costs, weights and the statistics |
 | `tools/` | Checks for claims, readability, writing style and links |
